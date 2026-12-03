@@ -155,6 +155,9 @@
       CONSENT[l].map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
   }
 
+  // Tell the 3D avatar (ryoony/avatar.mjs) what is happening. Harmless when no avatar is on the page.
+  function emit(name, detail) { root.dispatchEvent(new CustomEvent(name, { detail })); }
+
   function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   function scrollDown() { thread.scrollTo({ top: thread.scrollHeight, behavior: "smooth" }); }
   // Put a turn's question at the top of the thread, so the answer is read from its first line
@@ -282,6 +285,7 @@
     thread.querySelectorAll(".ca-choice").forEach(b => { b.disabled = true; b.classList.toggle("is-picked", b.textContent === STR[l].langPicked); });
     if (echo) userSay(STR[l].langPicked);
     botSay(STR[l].greeting);
+    emit("ryoony:answer", { text: STR[l].greeting, lang: l });
     botSay(STR[l].locked, "ca-note");
     resetBtn.hidden = false;
     renderChrome();
@@ -342,6 +346,7 @@
     input.value = ""; inputWrap.classList.remove("has-value");
     const T = STR[lang];
     const el = renderTurn(q);
+    emit("ryoony:thinking", { question: q, lang });
     const answer = el.querySelector(".ca-answer");
     try {
       const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
@@ -362,6 +367,7 @@
       if (r.search_query) { const u = el.querySelector(".ca-understood"); u.textContent = `${T.understood} ${r.search_query}`; u.hidden = false; }
 
       scrollToTurn(el._question || el);
+      emit("ryoony:answer", { text: r.answer, lang, route: r.route });
       typeText(answer, r.answer, () => {
         if (r.ask_me_directly) { const a = el.querySelector(".ca-askme"); a.textContent = `${T.askme} ${r.ask_me_directly}`; a.hidden = false; a.classList.add("ca-fade"); }
         if (r.followup_queued) { const n = document.createElement("p"); n.className = "ca-queued ca-fade"; n.textContent = T.queued; el.querySelector(".ca-bubble").appendChild(n); }

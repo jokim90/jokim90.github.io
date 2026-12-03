@@ -1,0 +1,27 @@
+/* Ryoony avatar — a broadcast "monitor" for the talking face */
+.ry-avatar{position:relative;margin:26px 0 0;aspect-ratio:4/3.4;max-width:420px;border:1px solid var(--line,rgba(140,170,220,.16));border-radius:6px;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 18%,rgba(57,215,255,.16),rgba(6,9,15,0) 60%),linear-gradient(180deg,#0b1220,#06090f)}
+.ry-avatar::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px)}
+.ry-avatar-stage{position:absolute;inset:0;opacity:0;transition:opacity .9s ease}
+.ry-avatar.is-ready .ry-avatar-stage{opacity:1}
+.ry-avatar-stage canvas{display:block}
+.ry-avatar-tag{position:absolute;top:10px;left:12px;z-index:2;font-family:var(--mono,ui-monospace,monospace);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--fg-dim,#98a4b8);
+  border:1px solid var(--line,rgba(140,170,220,.16));padding:3px 7px;border-radius:2px;background:rgba(6,9,15,.6)}
+.ry-avatar figcaption{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:center;gap:9px;padding:10px 12px;
+  background:linear-gradient(0deg,rgba(6,9,15,.92),rgba(6,9,15,0));font-family:var(--mono,ui-monospace,monospace);font-size:11px;letter-spacing:.06em;color:var(--fg-dim,#98a4b8)}
+.ry-avatar-status{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ry-avatar-dot{width:8px;height:8px;border-radius:50%;background:#5b6a82;flex:none}
+.ry-avatar[data-state="ready"] .ry-avatar-dot{background:var(--signal,#39d7ff)}
+.ry-avatar[data-state="thinking"] .ry-avatar-dot,.ry-avatar[data-state="voiceLoading"] .ry-avatar-dot{background:var(--gold,#f2c66d);animation:ry-av-pulse 1s ease-in-out infinite}
+.ry-avatar[data-state="speaking"] .ry-avatar-dot{background:var(--live,#ff5e3a);box-shadow:0 0 10px var(--live,#ff5e3a)}
+.ry-avatar[data-state="failed"] .ry-avatar-dot{background:#7a3030}
+@keyframes ry-av-pulse{50%{opacity:.35}}
+.ry-voice{appearance:none;flex:none;cursor:pointer;font:inherit;letter-spacing:.1em;text-transform:uppercase;color:var(--fg-dim,#98a4b8);
+  background:transparent;border:1px solid var(--line,rgba(140,170,220,.16));border-radius:3px;padding:5px 9px;min-height:28px}
+.ry-voice::before{content:"🔇 "}
+.ry-voice[aria-pressed="true"]{color:#06090f;background:var(--signal,#39d7ff);border-color:var(--signal,#39d7ff)}
+.ry-voice[aria-pressed="true"]::before{content:"🔊 "}
+.ry-voice:focus-visible{outline:2px solid var(--signal,#39d7ff);outline-offset:2px}
+@media (max-width:900px){.ry-avatar{max-width:none;aspect-ratio:16/10}}
+@media (prefers-reduced-motion:reduce){.ry-avatar-stage{transition:none}.ry-avatar-dot{animation:none!important}}
