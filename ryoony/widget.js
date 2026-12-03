@@ -367,7 +367,7 @@
       if (r.search_query) { const u = el.querySelector(".ca-understood"); u.textContent = `${T.understood} ${r.search_query}`; u.hidden = false; }
 
       scrollToTurn(el._question || el);
-      emit("ryoony:answer", { text: r.answer, lang, route: r.route });
+      emit("ryoony:answer", { text: r.answer, lang, route: r.route, session_id: sessionId, turn: r.turn, voice: !!r.voice, visitor_id: visitorId });
       typeText(answer, r.answer, () => {
         if (r.ask_me_directly) { const a = el.querySelector(".ca-askme"); a.textContent = `${T.askme} ${r.ask_me_directly}`; a.hidden = false; a.classList.add("ca-fade"); }
         if (r.followup_queued) { const n = document.createElement("p"); n.className = "ca-queued ca-fade"; n.textContent = T.queued; el.querySelector(".ca-bubble").appendChild(n); }
