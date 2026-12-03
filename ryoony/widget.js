@@ -350,7 +350,7 @@
     const answer = el.querySelector(".ca-answer");
     try {
       const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ question: q, session_id: sessionId, lang, visitor_id: visitorId }) });
+        body: JSON.stringify({ question: q, session_id: sessionId, lang, visitor_id: visitorId, voice: root.dataset.voice === "on" }) });
       if (res.status === 401 || res.status === 422) {  // unknown visitor (e.g. server DB reset): back to the gate
         el.remove(); thread.lastElementChild && thread.lastElementChild.remove();
         forgetVisitor(); start(); return;
@@ -391,6 +391,7 @@
         requestAnimationFrame(() => scrollToTurn(el._question || el));
       }, el._question || el);
     } catch (err) {
+      emit("ryoony:idle", {});
       el.classList.remove("is-thinking"); el.classList.add("is-error");
       answer.textContent = String(err.message || err);
     }
