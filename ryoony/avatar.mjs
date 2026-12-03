@@ -55,7 +55,8 @@ if (box && agent) {
         ttsEndpoint: "",                 // no Google TTS: the voice comes from the Ryoony backend, or lip-sync is silent
         lipsyncModules: ["en"],
         lipsyncLang: "en",
-        cameraView: box.dataset.view || "upper", cameraDistance: 0,
+        cameraView: box.dataset.view || "upper",
+        cameraDistance: -1.0, cameraY: 0.09,   // closer than the stock "upper" view: head and shoulders
         cameraRotateEnable: false, cameraPanEnable: false, cameraZoomEnable: false,
         modelFPS: REDUCE ? 20 : 30,
         lightAmbientIntensity: 0.9, lightAmbientColor: 0xfff1e6,
@@ -73,6 +74,13 @@ if (box && agent) {
         avatarMood: "neutral",
         lipsyncLang: "en",
         baseline: { headRotateX: -0.05, eyeBlinkLeft: 0.15, eyeBlinkRight: 0.15 },
+      });
+      // Avaturn's hair picks up the key light and reads grey; make it a matte, clearly black.
+      head.armature.traverse((o) => {
+        if (o.isMesh && /hair/i.test(o.name + (o.material && o.material.name))) {
+          const m = o.material;
+          m.color.setScalar(0.45); m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0; m.needsUpdate = true;
+        }
       });
       box.ryoonyHead = head;              // handle for debugging in the console
       box.classList.add("is-ready");
