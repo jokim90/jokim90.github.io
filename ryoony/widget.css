@@ -80,6 +80,8 @@
   box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 4px 0 var(--ca-pink-600), 0 12px 22px -12px var(--ca-drop);
 }
 #career-agent .ca-answer { margin: 0; white-space: pre-wrap; }
+/* Ryoony's own words in the on-air monitor type: mono, broadcast grey (Korean falls back to Noto Sans KR) */
+#career-agent .ca-bot .ca-answer { font-family: var(--mono, 'JetBrains Mono', ui-monospace, monospace), 'Noto Sans KR', monospace; color: var(--fg-dim, #98a4b8); font-size: 14.5px; line-height: 1.75; letter-spacing: .01em; }
 #career-agent .ca-note .ca-bubble { font-size: .85em; color: var(--ca-muted); padding: 8px 14px; box-shadow: inset 0 1px 0 var(--ca-hi), 0 2px 0 var(--ca-pink-200); }
 #career-agent .is-thinking .ca-answer { color: var(--ca-muted); font-style: italic; }
 /* typing: a blinking caret at the end of the text while it is being written */
